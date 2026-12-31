@@ -1,0 +1,869 @@
+/* ==========================================================================
+   1. VARIÁVEIS E IDENTIDADE VISUAL
+   Paleta: Azul-marinho noturno, roxo profundo, branco quente e dourado suave
+   ========================================================================== */
+:root {
+  --bg-navy-deep: #050814;
+  --bg-navy-mid: #0a1026;
+  --purple-deep: #241247;
+  --purple-glow: #4c248a;
+  --purple-soft: #b392f5;
+
+  --text-warm: #f7f3ec;
+  --text-muted: rgba(247, 243, 236, 0.9);
+  --text-subtle: rgba(247, 243, 236, 0.58);
+
+  --gold-soft: #e5c17b;
+  --gold-bright: #ffe29a;
+  --gold-border: rgba(229, 193, 123, 0.28);
+
+  --neon-accent: #ff4fd8;
+  --neon-cyan: #38f8ff;
+
+  --card-bg: rgba(10, 15, 36, 0.72);
+  --card-bg-intimate: rgba(17, 12, 44, 0.82);
+
+  /* Combinação tipográfica moderna com números perfeitamente alinhados */
+  --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --transition-scene: 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   2. RESET E BASE MOBILE-FIRST (SEM CORTES OU ROLAGEM HORIZONTAL)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: var(--bg-navy-deep);
+  color: var(--text-warm);
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+p,
+blockquote {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* ==========================================================================
+   3. CAMADAS DE FUNDO (CÉU ESTRELADO, FOGOS E ATMOSFERA)
+   ========================================================================== */
+#sky-canvas,
+#fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+#sky-canvas {
+  z-index: 0;
+}
+
+#fireworks-canvas {
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+
+#fireworks-canvas.is-visible {
+  opacity: 1;
+}
+
+.cosmic-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(76, 36, 138, 0.3) 0%, transparent 55%),
+    radial-gradient(circle at 82% 82%, rgba(36, 18, 71, 0.48) 0%, transparent 60%),
+    radial-gradient(circle at 15% 75%, rgba(16, 32, 78, 0.45) 0%, transparent 55%);
+  transition: background 1.2s ease;
+}
+
+body.mode-intimate .cosmic-glow {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(98, 42, 156, 0.38) 0%, transparent 62%),
+    radial-gradient(circle at 50% 85%, rgba(229, 193, 123, 0.12) 0%, transparent 55%);
+}
+
+/* ==========================================================================
+   4. BARRA SUPERIOR DISCRETA
+   ========================================================================== */
+.top-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: max(0.75rem, env(safe-area-inset-top)) 0.9rem 0.55rem;
+  pointer-events: none;
+}
+
+.hud-icon-btn {
+  pointer-events: auto;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 243, 236, 0.16);
+  background: rgba(10, 15, 36, 0.65);
+  color: var(--text-warm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, border-color 0.25s ease, opacity 0.35s ease;
+}
+
+.hud-icon-btn:active {
+  transform: scale(0.93);
+  border-color: var(--gold-soft);
+}
+
+.hud-icon-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.audio-btn .icon-sound-on {
+  display: none;
+}
+
+.audio-btn.is-playing {
+  border-color: var(--gold-soft);
+  color: var(--gold-bright);
+  box-shadow: 0 0 14px rgba(229, 193, 123, 0.28);
+}
+
+.audio-btn.is-playing .icon-sound-off {
+  display: none;
+}
+
+.audio-btn.is-playing .icon-sound-on {
+  display: block;
+}
+
+.progress-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 0 auto;
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 8, 20, 0.5);
+  border: 1px solid rgba(247, 243, 236, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.progress-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(247, 243, 236, 0.25);
+  transition: transform 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.progress-dot.is-completed {
+  background: rgba(229, 193, 123, 0.65);
+}
+
+.progress-dot.is-active {
+  background: var(--gold-soft);
+  transform: scale(1.35);
+  box-shadow: 0 0 10px rgba(229, 193, 123, 0.85);
+}
+
+.progress-line {
+  width: 12px;
+  height: 1px;
+  background: rgba(247, 243, 236, 0.14);
+}
+
+/* ==========================================================================
+   5. TRANSIÇÕES ENTRE TELAS (ROLAGEM SEGURA SEM CORTAR TOPO OU BASE)
+   ========================================================================== */
+.story-viewport {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.chapter {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  padding:
+    calc(max(0.85rem, env(safe-area-inset-top)) + 3.45rem)
+    0.95rem
+    calc(max(1.5rem, env(safe-area-inset-bottom)) + 1.25rem);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.985);
+  transition:
+    opacity var(--transition-scene),
+    transform var(--transition-scene),
+    visibility 0s linear 0.75s;
+}
+
+.chapter.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity var(--transition-scene),
+    transform var(--transition-scene),
+    visibility 0s linear 0s;
+}
+
+.chapter.is-exiting {
+  opacity: 0;
+  transform: translateY(-14px) scale(0.985);
+}
+
+.chapter-inner {
+  width: 100%;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: auto;
+  margin-bottom: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Em telas baixas ou textos extensos (Páginas 4 e 5), evita corte no topo ao rolar */
+#chapter-4 .chapter-inner,
+#chapter-5 .chapter-inner {
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   6. PÁGINA 1 — ABERTURA E SETA NEON
+   ========================================================================== */
+.chapter-intro {
+  text-align: center;
+  padding: 0.5rem 0.25rem;
+}
+
+.chapter-eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 2.8vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1.38rem, 5.2vw, 2.2rem);
+  line-height: 1.38;
+  color: var(--text-warm);
+  letter-spacing: -0.01em;
+  text-shadow: 0 4px 28px rgba(5, 8, 20, 0.85);
+  margin-bottom: 1.45rem;
+}
+
+.cta-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.neon-arrow-pointer {
+  color: var(--neon-cyan);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter:
+    drop-shadow(0 0 6px var(--neon-cyan))
+    drop-shadow(0 0 14px var(--neon-accent));
+  animation: neonArrowFlash 0.95s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes neonArrowFlash {
+  0%, 100% {
+    opacity: 1;
+    color: var(--neon-cyan);
+    transform: translateY(-4px) scale(1.06);
+    filter:
+      drop-shadow(0 0 6px var(--neon-cyan))
+      drop-shadow(0 0 16px var(--neon-cyan));
+  }
+  45% {
+    opacity: 0.22;
+    transform: translateY(2px) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    color: var(--neon-accent);
+    transform: translateY(4px) scale(1.08);
+    filter:
+      drop-shadow(0 0 6px var(--neon-accent))
+      drop-shadow(0 0 18px var(--neon-accent));
+  }
+}
+
+/* ==========================================================================
+   7. CARTÕES E TIPOGRAFIA SEM CORTES (PÁGINAS 2 A 5)
+   ========================================================================== */
+.story-card {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-card);
+  padding: 1.5rem 1.2rem;
+  box-shadow:
+    0 20px 50px rgba(2, 4, 14, 0.68),
+    inset 0 1px 0 rgba(247, 243, 236, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.story-card-intimate {
+  background: var(--card-bg-intimate);
+  border-color: rgba(229, 193, 123, 0.36);
+  box-shadow:
+    0 24px 60px rgba(18, 8, 42, 0.74),
+    0 0 42px rgba(76, 36, 138, 0.2),
+    inset 0 1px 0 rgba(229, 193, 123, 0.16);
+}
+
+.story-card-finale {
+  text-align: center;
+  background: rgba(8, 12, 30, 0.76);
+  border-color: rgba(229, 193, 123, 0.42);
+}
+
+/* Títulos ajustados com line-height e padding extra para nunca cortar acentos ou cedilhas */
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.32rem, 4.9vw, 1.9rem);
+  line-height: 1.32;
+  padding-bottom: 0.14em;
+  letter-spacing: -0.01em;
+  color: var(--text-warm);
+  margin-bottom: 0.95rem;
+}
+
+.intimate-title {
+  background: linear-gradient(120deg, var(--text-warm) 35%, var(--gold-bright) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.distance-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.48rem, 5.6vw, 2.1rem);
+  line-height: 1.28;
+  padding-bottom: 0.1em;
+  letter-spacing: 0.01em;
+  color: var(--gold-bright);
+  text-shadow: 0 0 24px rgba(229, 193, 123, 0.28);
+  margin-bottom: 0.85rem;
+}
+
+/* Texto em amarelo com digitação (Página 2) */
+.typing-lead {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.12rem, 4.2vw, 1.38rem);
+  line-height: 1.48;
+  color: var(--gold-bright);
+  min-height: 3.1em;
+  margin-bottom: 1rem;
+}
+
+.typing-lead.is-typing::after {
+  content: '|';
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--gold-soft);
+  animation: blinkCursor 0.85s infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.reveal-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.reveal-group .story-text {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.reveal-group.is-revealed .story-text {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+.punchline-bold {
+  margin-top: 1.15rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 14px;
+  background: rgba(229, 193, 123, 0.12);
+  border: 1px solid rgba(229, 193, 123, 0.36);
+  color: var(--gold-bright);
+  font-size: clamp(1rem, 3.8vw, 1.14rem);
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.punchline-bold.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.story-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.story-text {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+  line-height: 1.72;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Entrada escalonada dos parágrafos íntimos na Página 4 */
+.intimate-paragraphs .stagger-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.intimate-paragraphs.is-revealed .stagger-item:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.12s;
+}
+
+.intimate-paragraphs.is-revealed .stagger-item:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.32s;
+}
+
+.intimate-paragraphs.is-revealed .stagger-item:nth-child(3) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.52s;
+}
+
+.intimate-paragraphs.is-revealed .stagger-item:nth-child(4) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.72s;
+}
+
+/* ==========================================================================
+   8. PÁGINA 3 — MAPA-MÚNDI ANIMADO (BRASIL ↔ EUROPA)
+   ========================================================================== */
+.flight-stage {
+  width: 100%;
+  margin: 0.15rem 0 1.15rem;
+  padding: 0.35rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(16, 23, 56, 0.8) 0%, rgba(5, 8, 20, 0.92) 100%);
+  border: 1px solid rgba(229, 193, 123, 0.25);
+  box-shadow:
+    0 10px 28px rgba(4, 6, 18, 0.5),
+    inset 0 0 32px rgba(91, 46, 166, 0.26);
+}
+
+.flight-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.continent-muted path {
+  fill: rgba(247, 243, 236, 0.055);
+  stroke: rgba(247, 243, 236, 0.15);
+  stroke-width: 0.85;
+  stroke-linejoin: round;
+}
+
+.continent-highlight path {
+  stroke: rgba(255, 226, 154, 0.75);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  animation: continentPulse 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes continentPulse {
+  0% {
+    opacity: 0.82;
+    stroke: rgba(229, 193, 123, 0.55);
+  }
+  100% {
+    opacity: 1;
+    stroke: rgba(255, 226, 154, 0.95);
+  }
+}
+
+.map-label {
+  fill: var(--text-warm);
+  font-family: var(--font-sans);
+  font-size: 9.2px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.distance-pill-text {
+  fill: var(--gold-bright);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pulse-ring {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pulsePin 2.5s ease-out infinite;
+}
+
+.delay-pulse {
+  animation-delay: 1.25s;
+}
+
+@keyframes pulsePin {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.88;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   9. PÁGINA 5 — 2027, MENSAGEM FINAL, CONTADOR 101%+ E ASSINATURA
+   ========================================================================== */
+.finale-greeting {
+  font-family: var(--font-sans);
+  font-size: clamp(0.8rem, 3.1vw, 0.92rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 0.4rem;
+}
+
+.finale-year {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.7rem, 11vw, 4.2rem);
+  line-height: 1.15;
+  padding: 0.05em 0;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, var(--text-warm) 15%, var(--gold-bright) 55%, var(--purple-soft) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1rem;
+}
+
+.finale-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.12rem, 4.2vw, 1.4rem);
+  line-height: 1.48;
+  color: var(--text-warm);
+  margin-bottom: 0.9rem;
+}
+
+.divider-star {
+  color: var(--gold-soft);
+  font-size: 0.95rem;
+  letter-spacing: 0.3em;
+  margin: 0.6rem 0 0.95rem;
+  opacity: 0.85;
+}
+
+.finale-message {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+  line-height: 1.7;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-bottom: 1.15rem;
+}
+
+/* Caixa do contador infinito "Você é 101% minha" */
+.love-meter-box {
+  margin: 0.25rem 0 1.2rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(76, 36, 138, 0.34), rgba(229, 193, 123, 0.13));
+  border: 1px solid rgba(229, 193, 123, 0.38);
+  box-shadow: 0 8px 26px rgba(5, 8, 20, 0.45);
+}
+
+.love-meter-text {
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 4vw, 1.22rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-warm);
+}
+
+.love-counter {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.18rem, 4.5vw, 1.42rem);
+  line-height: 1.2;
+  color: var(--gold-bright);
+  text-shadow: 0 0 16px rgba(255, 226, 154, 0.45);
+  padding: 0 0.15rem;
+  transition: transform 0.22s ease;
+}
+
+.love-counter.is-ticking {
+  transform: scale(1.12);
+}
+
+.signature {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 4.4vw, 1.4rem);
+  line-height: 1.4;
+  color: var(--gold-bright);
+  margin-top: 0.2rem;
+}
+
+.signature-name {
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* ==========================================================================
+   10. BOTÕES OTIMIZADOS PARA TOQUE (MOBILE-FIRST)
+   ========================================================================== */
+.card-footer {
+  margin-top: 1.45rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.finale-actions {
+  justify-content: center;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  min-height: 52px;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 0.18s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-primary {
+  width: 100%;
+  max-width: 300px;
+  color: #090c1d;
+  background: linear-gradient(135deg, #ffe29a 0%, #dfb464 100%);
+  border: none;
+  box-shadow:
+    0 10px 28px rgba(229, 193, 123, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.28) inset;
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+  box-shadow: 0 5px 16px rgba(229, 193, 123, 0.22);
+}
+
+.btn-secondary {
+  width: 100%;
+  color: var(--text-warm);
+  font-weight: 500;
+  background: rgba(76, 36, 138, 0.36);
+  border: 1px solid rgba(229, 193, 123, 0.4);
+  box-shadow: 0 8px 22px rgba(5, 8, 20, 0.35);
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+  background: rgba(76, 36, 138, 0.58);
+  border-color: var(--gold-soft);
+}
+
+.btn-ghost {
+  color: var(--text-muted);
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid rgba(247, 243, 236, 0.2);
+  font-size: 0.9rem;
+  min-height: 46px;
+}
+
+.btn-ghost:active {
+  transform: scale(0.97);
+  color: var(--gold-soft);
+  border-color: var(--gold-soft);
+}
+
+/* ==========================================================================
+   11. RESPONSIVIDADE PARA TABLETS E DESKTOPS
+   ========================================================================== */
+@media (min-width: 640px) {
+  .chapter {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  #chapter-4 .chapter-inner,
+  #chapter-5 .chapter-inner {
+    margin-top: auto;
+  }
+
+  .story-card {
+    padding: 2.25rem 2.15rem;
+  }
+
+  .btn-secondary {
+    width: auto;
+    min-width: 185px;
+  }
+
+  .progress-line {
+    width: 24px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(229, 193, 123, 0.42);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(76, 36, 138, 0.54);
+    border-color: var(--gold-soft);
+  }
+
+  .btn-ghost:hover {
+    color: var(--gold-soft);
+    border-color: var(--gold-soft);
+  }
+
+  .hud-icon-btn:hover {
+    border-color: var(--gold-soft);
+    color: var(--gold-soft);
+  }
+}
+
+/* ==========================================================================
+   12. ACESSIBILIDADE: REDUÇÃO DE MOVIMENTO DO DISPOSITIVO
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15ms !important;
+  }
+
+  .chapter {
+    transform: none !important;
+  }
+
+  .reveal-group .story-text,
+  .intimate-paragraphs .stagger-item,
+  .punchline-bold {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

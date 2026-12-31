@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050814" />
+  <title>Antes que 2026 termine...</title>
+
+  <!-- Tipografia editorial com números alinhados e legíveis -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Camada 1: Céu estrelado e partículas luminosas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Camada 2: Fogos de artifício cinematográficos (Página 5) -->
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- Brilho atmosférico em roxo e azul profundo -->
+  <div class="cosmic-glow" aria-hidden="true"></div>
+
+  <!-- Barra superior discreta: voltar, progresso e controle do som dos fogos -->
+  <header class="top-hud" id="top-hud">
+    <button
+      type="button"
+      class="hud-icon-btn is-hidden"
+      id="btn-prev"
+      aria-label="Voltar para a tela anterior"
+      title="Voltar"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+
+    <!-- Indicador discreto de progresso (5 pontos luminosos) -->
+    <nav class="progress-track" aria-label="Progresso">
+      <span class="progress-dot is-active" data-step="1"></span>
+      <span class="progress-line"></span>
+      <span class="progress-dot" data-step="2"></span>
+      <span class="progress-line"></span>
+      <span class="progress-dot" data-step="3"></span>
+      <span class="progress-line"></span>
+      <span class="progress-dot" data-step="4"></span>
+      <span class="progress-line"></span>
+      <span class="progress-dot" data-step="5"></span>
+    </nav>
+
+    <!-- Botão de som (visível na Página 5 para pausar/ativar os fogos) -->
+    <button
+      type="button"
+      class="hud-icon-btn audio-btn is-hidden"
+      id="btn-audio"
+      aria-label="Ativar ou pausar som dos fogos"
+      aria-pressed="false"
+      title="Som dos fogos"
+    >
+      <svg class="icon-sound-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <svg class="icon-sound-on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Áudio dos fogos de artifício (coloque o arquivo fogos.mp3 dentro da pasta nunovo) -->
+  <audio id="fireworks-audio" src="fogos.mp3" loop preload="auto"></audio>
+
+  <!-- Container principal -->
+  <main class="story-viewport" id="story-viewport">
+
+    <!-- =========================================================
+         PÁGINA 1 — INÍCIO
+    ========================================================== -->
+    <section class="chapter is-active" id="chapter-1" data-chapter="1" aria-labelledby="ch1-title">
+      <div class="chapter-inner chapter-intro">
+        <span class="chapter-eyebrow">31 de dezembro de 2026</span>
+
+        <h1 class="hero-title" id="ch1-title">
+          Para a mulher que, aos 45 minutos do segundo tempo de 2026, conseguiu 101% do meu coração
+        </h1>
+
+        <div class="cta-wrapper">
+          <div class="neon-arrow-pointer" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 3V19M12 19L5.5 12.5M12 19L18.5 12.5"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <button type="button" class="btn-primary" data-next="2">
+            <span>Aperta aqui ó</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PÁGINA 2 — O BENDITO DISCORD
+    ========================================================== -->
+    <section class="chapter" id="chapter-2" data-chapter="2" aria-labelledby="ch2-title" hidden>
+      <div class="chapter-inner">
+        <article class="story-card" id="ch2-card">
+          <h2 class="page-title" id="ch2-title">O bendito Discord</h2>
+
+          <p
+            class="typing-lead"
+            id="typing-text"
+            data-text="Como que pode, algo assim, surgir de uma call nada a ver do discord?"
+          ></p>
+
+          <div class="reveal-group" id="ch2-paragraphs">
+            <p class="story-text">
+              Num dia tão aleatório, numa call tão aleatória entre meu primo e sua prima, acabamos nos conhecendo e o que começou com uma brincadeira, acabou se desenrolando em algo diferente.
+            </p>
+          </div>
+
+          <p class="punchline-bold" id="ch2-punchline" hidden>
+            <strong>Seloko como que pode</strong>
+          </p>
+
+          <div class="card-footer">
+            <button type="button" class="btn-secondary" id="btn-ch2-next">
+              <span id="btn-ch2-label">Continuar</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PÁGINA 3 — 9.812KM? (MAPA ANIMADO BRASIL ↔ EUROPA)
+    ========================================================== -->
+    <section class="chapter" id="chapter-3" data-chapter="3" aria-labelledby="ch3-title" hidden>
+      <div class="chapter-inner">
+        <article class="story-card">
+          <h2 class="distance-headline" id="ch3-title">9.812KM? 😱</h2>
+
+          <!-- Mapa-múndi detalhado com Brasil e Europa (Irlanda) em destaque -->
+          <div class="flight-stage" aria-label="Mapa animado mostrando a conexão entre Brasil e Europa através do Oceano Atlântico">
+            <svg class="flight-svg" viewBox="0 0 440 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="arc-grad" x1="146" y1="168" x2="244" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#e5c17b" stop-opacity="0.4" />
+                  <stop offset="50%" stop-color="#ffe29a" stop-opacity="1" />
+                  <stop offset="100%" stop-color="#b497ff" stop-opacity="0.95" />
+                </linearGradient>
+
+                <radialGradient id="atlantic-glow" cx="48%" cy="48%" r="55%">
+                  <stop offset="0%" stop-color="#5d2eb0" stop-opacity="0.34" />
+                  <stop offset="65%" stop-color="#151b42" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#050814" stop-opacity="0" />
+                </radialGradient>
+
+                <linearGradient id="highlight-land" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#e5c17b" stop-opacity="0.28" />
+                </linearGradient>
+
+                <filter id="soft-glow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <rect x="0" y="0" width="440" height="250" rx="16" fill="url(#atlantic-glow)" />
+
+              <!-- Meridianos e paralelos curvos estilo globo -->
+              <g stroke="#f6f2eb" stroke-opacity="0.065" stroke-width="0.85">
+                <path d="M14 62 Q220 52 426 62" />
+                <path d="M14 125 Q220 125 426 125" stroke-dasharray="3 4" />
+                <path d="M14 188 Q220 198 426 188" />
+                <path d="M92 10 Q74 125 92 240" />
+                <path d="M196 10 Q190 125 196 240" />
+                <path d="M298 10 Q306 125 298 240" />
+                <path d="M388 10 Q402 125 388 240" />
+              </g>
+
+              <!-- Continentes de contexto -->
+              <g class="continent-muted">
+                <path d="M18 32 L46 22 L88 24 L112 38 L104 56 L92 66 L86 82 L74 96 L84 112 L74 118 L60 102 L48 84 L32 68 L22 50 Z" />
+                <path d="M134 14 L166 12 L176 26 L158 38 L138 32 Z" />
+                <path d="M242 106 L278 104 L308 118 L322 142 L310 172 L292 206 L274 214 L264 184 L256 154 L236 142 L232 122 Z" />
+                <path d="M312 36 L368 28 L418 40 L426 76 L402 106 L366 114 L338 104 L318 86 Z" />
+                <path d="M372 168 L408 164 L418 190 L394 204 L370 192 Z" />
+              </g>
+
+              <!-- América do Sul + Brasil em destaque -->
+              <g class="continent-muted">
+                <path d="M98 118 L122 116 L156 134 L168 158 L156 188 L132 218 L114 234 L104 224 L108 194 L94 164 L90 138 Z" />
+              </g>
+              <g class="continent-highlight">
+                <path
+                  d="M112 124 L132 124 L156 138 L166 158 L154 184 L136 202 L124 196 L120 176 L106 164 L104 144 Z"
+                  fill="url(#highlight-land)"
+                />
+              </g>
+
+              <!-- Europa + Irlanda & Reino Unido em destaque -->
+              <g class="continent-highlight">
+                <path
+                  d="M244 94 L250 78 L268 70 L276 52 L292 38 L312 42 L316 68 L306 88 L286 96 L264 96 Z"
+                  fill="url(#highlight-land)"
+                />
+                <path
+                  d="M251 50 L260 48 L263 68 L252 70 Z"
+                  fill="url(#highlight-land)"
+                />
+                <path
+                  d="M238 56 L247 53 L249 65 L240 67 Z"
+                  fill="url(#highlight-land)"
+                />
+              </g>
+
+              <!-- Rota aérea -->
+              <path
+                d="M 146 168 Q 172 76 244 58"
+                stroke="#f6f2eb"
+                stroke-opacity="0.22"
+                stroke-width="1.4"
+                stroke-dasharray="3.5 4.5"
+                stroke-linecap="round"
+              />
+
+              <path
+                id="flight-trail"
+                d="M 146 168 Q 172 76 244 58"
+                stroke="url(#arc-grad)"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+
+              <!-- Etiqueta da distância -->
+              <g class="distance-pill" transform="translate(154, 94)">
+                <rect x="-32" y="-10" width="64" height="19" rx="9.5" fill="#080d22" fill-opacity="0.88" stroke="#e5c17b" stroke-opacity="0.45" stroke-width="0.8" />
+                <text x="0" y="3" text-anchor="middle" class="distance-pill-text">9.812 km</text>
+              </g>
+
+              <!-- Marcador: Brasil -->
+              <g class="location-node">
+                <circle cx="146" cy="168" r="13" fill="#e5c17b" fill-opacity="0.2" class="pulse-ring" />
+                <circle cx="146" cy="168" r="4.5" fill="#e5c17b" filter="url(#soft-glow)" />
+                <rect x="114" y="180" width="64" height="19" rx="9.5" fill="#050814" fill-opacity="0.84" stroke="#e5c17b" stroke-opacity="0.42" stroke-width="0.8" />
+                <text x="146" y="193" text-anchor="middle" class="map-label">Brasil</text>
+              </g>
+
+              <!-- Marcador: Europa · Irlanda -->
+              <g class="location-node">
+                <circle cx="244" cy="58" r="13" fill="#b497ff" fill-opacity="0.24" class="pulse-ring delay-pulse" />
+                <circle cx="244" cy="58" r="4.5" fill="#ffe29a" filter="url(#soft-glow)" />
+                <rect x="255" y="46" width="118" height="19" rx="9.5" fill="#050814" fill-opacity="0.86" stroke="#b497ff" stroke-opacity="0.48" stroke-width="0.8" />
+                <text x="314" y="59" text-anchor="middle" class="map-label">Europa · Irlanda</text>
+              </g>
+
+              <!-- Avião animado -->
+              <g id="plane-actor" transform="translate(146, 168)" filter="url(#soft-glow)">
+                <circle cx="-6" cy="0" r="3" fill="#ffe29a" fill-opacity="0.55" />
+                <path
+                  d="M11 0L-6 -6.5L-2.8 0L-6 6.5L11 0Z"
+                  fill="#ffffff"
+                  stroke="#e5c17b"
+                  stroke-width="1.1"
+                  stroke-linejoin="round"
+                />
+              </g>
+            </svg>
+          </div>
+
+          <div class="story-body">
+            <p class="story-text">
+              9.812 KM separando a gente, mas 1 simples call no discord juntou, é maluco pensar que eu tive que ir pro outro lado do oceano pra te conhecer, realmente, Deus tem sempre seus propósitos.
+            </p>
+          </div>
+
+          <div class="card-footer">
+            <button type="button" class="btn-secondary" data-next="4">
+              <span>Seguir adiante</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PÁGINA 4 — O QUE VOCÊ SIGNIFICA?
+    ========================================================== -->
+    <section class="chapter" id="chapter-4" data-chapter="4" aria-labelledby="ch4-title" hidden>
+      <div class="chapter-inner">
+        <article class="story-card story-card-intimate">
+          <h2 class="page-title intimate-title" id="ch4-title">O que você significa?</h2>
+
+          <div class="story-body intimate-paragraphs" id="ch4-paragraphs">
+            <p class="story-text stagger-item">
+              Você, pra mim, realmente significa que o universo consegue cruzar caminhos de formas completamente inesperadas.
+            </p>
+
+            <p class="story-text stagger-item">
+              Você significa que, mesmo a milhares de quilômetros de distância, a vibe de alguém consegue ser tão boa e entrar em sintonia de uma forma tão forte com a sua, que chega a fazer sua alma vibrar.
+            </p>
+
+            <p class="story-text stagger-item">
+              Não sei como, nem por quê e, sinceramente, nem sei explicar direito. Mas sei que aquilo que começou com uma brincadeira acabou se tornando algo muito mais complexo, curioso e especial.
+            </p>
+
+            <p class="story-text stagger-item">
+              Se tornou algo que eu realmente almejo, algo pelo qual crio expectativas, algo que me faz ansiar por alguém e ter vontade de descobrir até onde tudo isso pode chegar.
+            </p>
+          </div>
+
+          <div class="card-footer">
+            <button type="button" class="btn-primary" data-next="5">
+              <span>Para 2027...</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PÁGINA 5 — 2027 (FOGOS, ÁUDIO E CONTADOR INFINITO)
+    ========================================================== -->
+    <section class="chapter" id="chapter-5" data-chapter="5" aria-labelledby="ch5-title" hidden>
+      <div class="chapter-inner">
+        <article class="story-card story-card-finale">
+          <p class="finale-greeting">Feliz ano novo, meu amor.</p>
+          <h2 class="finale-year" id="ch5-title">2027</h2>
+
+          <blockquote class="finale-quote">
+            “E se 2026 me trouxe uma surpresa, espero que 2027 me dê a oportunidade de viver algo muito bonito com ela.”
+          </blockquote>
+
+          <div class="divider-star" aria-hidden="true">✦</div>
+
+          <p class="finale-message">
+            Com certeza, quero que sejamos nós em 2027. É muito meloso se eu falar que quero que sejamos nós pra sempre? Nada a ver?
+          </p>
+
+          <!-- Contador que começa em 101% e vai subindo enquanto ela fica na página -->
+          <div class="love-meter-box" aria-live="polite">
+            <p class="love-meter-text">
+              Você é <span class="love-counter" id="love-counter">101%</span> minha
+            </p>
+          </div>
+
+          <p class="signature">
+            Com carinho, <span class="signature-name">Guilherme ❤️</span>
+          </p>
+
+          <div class="card-footer finale-actions">
+            <button type="button" class="btn-ghost" id="btn-replay">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>Rever desde o início</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
